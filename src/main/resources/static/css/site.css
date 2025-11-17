@@ -1,0 +1,20 @@
+/* Estilos personalizados para Sabor Gourmet */
+body {
+  background-color: #f8fafb;
+}
+.navbar-brand { font-weight: 700; }
+.card { border-radius: 0.75rem; }
+.card .card-title { color: #0d6efd; }
+.footer {
+  background: #212529;
+  color: #fff;
+  padding: 1rem 0;
+}
+.badge-estado {
+  font-size: 0.85rem;
+}
+/* Ajustes para accesibilidad y espaciado */
+.container main { padding-bottom: 2rem; }
+
+/* Pequeñas animaciones */
+.card:hover { transform: translateY(-4px); transition: transform .18s ease-in-out; }

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::title}, ~{::body})">
+    <head>
+        <th:block th:fragment="title">
+            <title>Reservas - Sabor Gourmet</title>
+        </th:block>
+    </head>
+    <body>
+        <div th:fragment="body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="h4 mb-0">Reservas</h2>
+            <a class="btn btn-primary" th:href="@{/reservas/nueva}"><i class="bi bi-plus-lg me-1"></i>Nueva reserva</a>
+        </div>
+
+        <div class="table-responsive shadow-sm">
+            <table class="table table-striped table-hover mb-0">
+                <thead class="table-light"><tr><th>ID</th><th>Cliente</th><th>Mesa</th><th>Fecha y hora</th><th>Personas</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${reservas}">
+                    <td th:text="${r.id}"></td>
+                    <td th:text="${r.cliente.nombre}"></td>
+                    <td th:text="${r.mesa.numero}"></td>
+                    <td th:text="${#temporals.format(r.fechaHora, 'yyyy-MM-dd HH:mm')}"></td>
+                    <td th:text="${r.numeroPersonas}"></td>
+                    <td>
+                        <span class="badge badge-estado"
+                              th:classappend="${r.estado.name() == 'CONFIRMADA'} ? ' bg-success text-white' : (${r.estado.name() == 'OCUPADA'} ? ' bg-primary text-white' : (${r.estado.name() == 'CANCELADA'} ? ' bg-danger text-white' : ' bg-warning text-dark'))"
+                              th:text="${r.estado}"></span>
+                    </td>
+                    <td>
+                        <div th:if="${isAdmin}">
+                            <a th:href="@{'/reservas/' + ${r.id} + '/editar'}" class="btn btn-sm btn-secondary me-1">Editar</a>
+                            <form th:action="@{'/reservas/' + ${r.id} + '/cancelar'}" method="post" style="display:inline">
+                                <button class="btn btn-sm btn-danger me-1" type="submit">Cancelar</button>
+                            </form>
+
+                            <!-- Confirmar llegada: marcar como OCUPADA (solo si está CONFIRMADA) -->
+                            <form th:action="@{'/reservas/' + ${r.id} + '/confirmar'}" method="post" style="display:inline">
+                                <button type="submit"
+                                        th:attr="disabled=${r.estado.name() != 'CONFIRMADA'}"
+                                        th:classappend="${r.estado.name() == 'CONFIRMADA'} ? 'btn btn-sm btn-success me-1' : 'btn btn-sm btn-outline-secondary me-1'"
+                                        onclick="return confirm('Marcar reserva como ocupada (check-in)?')">
+                                    Confirmar
+                                </button>
+                            </form>
+
+                            <!-- Liberar mesa: marcar FINALIZADA (solo si está OCUPADA) -->
+                            <form th:action="@{'/reservas/' + ${r.id} + '/liberar'}" method="post" style="display:inline">
+                                <button type="submit"
+                                        th:attr="disabled=${r.estado.name() != 'OCUPADA'}"
+                                        th:classappend="${r.estado.name() == 'OCUPADA'} ? 'btn btn-sm btn-outline-primary me-1' : 'btn btn-sm btn-outline-secondary me-1'"
+                                        onclick="return confirm('Marcar la mesa como liberada (el cliente se retiró)?')">
+                                    Liberar
+                                </button>
+                            </form>
+
+                            <!-- Eliminar sólo disponible si está CANCELADA -->
+                            <form th:action="@{'/reservas/' + ${r.id} + '/eliminar'}" method="post" style="display:inline">
+                                <button type="submit"
+                                        th:attr="disabled=${r.estado.name() != 'CANCELADA'}"
+                                        th:classappend="${r.estado.name() == 'CANCELADA'} ? 'btn btn-sm btn-outline-danger' : 'btn btn-sm btn-outline-secondary'"
+                                        onclick="return confirmDelete(this, /*[[${r.estado.name()}]]*/ '')">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        </div>
+
+        <script>
+            function confirmDelete(btn, estado) {
+                // si está cancelada pedimos doble confirmación
+                var isCanceled = btn && btn.getAttribute('disabled') === null && btn.classList.contains('btn-outline-danger');
+                if (isCanceled) {
+                    return confirm('La reserva está cancelada. ¿Seguro que desea eliminarla permanentemente?');
+                } else if (btn && btn.getAttribute('disabled') !== null) {
+                    // botón deshabilitado, no permitir
+                    return false;
+                }
+                return confirm('¿Confirmar eliminación?');
+            }
+        </script>
+        </div>
+    </body>
+</html>

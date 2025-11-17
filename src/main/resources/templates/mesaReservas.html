@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::title}, ~{::body})">
+<head>
+    <th:block th:fragment="title">
+        <title>Reservas por Mesa</title>
+    </th:block>
+</head>
+<body>
+<div th:fragment="body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Reservas para la mesa <span th:text="${mesa.numero}"></span></h2>
+        <a class="btn btn-secondary" th:href="@{/reservas}">Volver</a>
+    </div>
+
+    <p>Fecha: <strong th:text="${fecha}"></strong></p>
+
+    <div class="table-responsive shadow-sm">
+        <table class="table table-striped table-hover mb-0">
+            <thead class="table-light"><tr><th>ID</th><th>Cliente</th><th>Fecha y hora</th><th>Personas</th><th>Estado</th></tr></thead>
+            <tbody>
+            <tr th:each="r : ${reservas}">
+                <td th:text="${r.id}"></td>
+                <td th:text="${r.cliente != null ? r.cliente.nombre : 'Anónimo'}"></td>
+                <td th:text="${#temporals.format(r.fechaHora, 'yyyy-MM-dd HH:mm')}"></td>
+                <td th:text="${r.numeroPersonas}"></td>
+                <td th:text="${r.estado}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+</body>
+</html>

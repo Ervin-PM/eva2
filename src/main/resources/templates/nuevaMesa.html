@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::title}, ~{::body})">
+    <head>
+        <th:block th:fragment="title">
+            <title>Nueva Mesa</title>
+        </th:block>
+    </head>
+    <body>
+        <div th:fragment="body">
+            <div class="row justify-content-center">
+                <div class="col-12 col-md-6">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <h4 class="card-title mb-3">Crear Mesa</h4>
+                            <form th:action="@{/admin/mesas}" th:object="${mesa}" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label">Número</label>
+                                    <input type="number" th:field="*{numero}" class="form-control" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Capacidad</label>
+                                    <input type="number" th:field="*{capacidad}" class="form-control" required />
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Ubicación</label>
+                                    <input type="text" th:field="*{ubicacion}" class="form-control" />
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <a th:href="@{/}" class="btn btn-outline-secondary">Volver</a>
+                                    <button class="btn btn-primary" type="submit">Crear mesa</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

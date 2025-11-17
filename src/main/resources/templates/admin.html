@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::title}, ~{::body})">
+<head>
+    <th:block th:fragment="title">
+        <title>Administración - Sabor Gourmet</title>
+    </th:block>
+</head>
+<body>
+<div th:fragment="body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Panel de Administración</h2>
+        <a class="btn btn-secondary" th:href="@{/}">Volver</a>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-3">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h5 class="card-title">Mesas</h5>
+                            <p class="card-text">Crear y administrar mesas del restaurante.</p>
+                        </div>
+                        <div>
+                            <a class="btn btn-primary" th:href="@{/admin/mesas/nueva}">Nueva Mesa</a>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr><th>ID</th><th>Nº</th><th>Capacidad</th><th>Ubicación</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="mesa : ${mesas}">
+                                    <td th:text="${mesa.id}"></td>
+                                    <td th:text="${mesa.numero}"></td>
+                                    <td th:text="${mesa.capacidad}"></td>
+                                    <td th:text="${mesa.ubicacion}"></td>
+                                    <td>
+                                        <a class="btn btn-sm btn-secondary me-1" th:href="@{'/admin/mesas/nueva'(id=${mesa.id})}">Editar</a>
+                                        <form th:action="@{'/admin/mesas/' + ${mesa.id} + '/eliminar'}" method="post" style="display:inline">
+                                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Eliminar mesa? Esta acción no se puede deshacer.')">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users management -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>
+                            <h5 class="card-title">Usuarios</h5>
+                            <p class="card-text">Crear, editar y eliminar usuarios del sistema.</p>
+                        </div>
+                        <div>
+                            <a class="btn btn-primary" th:href="@{/admin/users/nueva}">Nuevo Usuario</a>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr><th>ID</th><th>Usuario</th><th>Rol</th><th>Acciones</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="u : ${users}">
+                                    <td th:text="${u.id}"></td>
+                                    <td th:text="${u.username}"></td>
+                                    <td th:text="${u.role}"></td>
+                                    <td>
+                                        <a class="btn btn-sm btn-secondary me-1" th:href="@{'/admin/users/' + ${u.id} + '/edit'}">Editar</a>
+                                        <form th:action="@{'/admin/users/' + ${u.id} + '/delete'}" method="post" style="display:inline">
+                                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Eliminar usuario? Esta acción no se puede deshacer.')">Eliminar</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

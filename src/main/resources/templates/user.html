@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::title}, ~{::body})">
+
+<head>
+    <th:block th:fragment="title">
+        <title>Inicio - Usuario - Sabor Gourmet</title>
+    </th:block>
+</head>
+
+<body>
+<div th:fragment="body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h1 class="h3 mb-0">Panel de usuario</h1>
+            <p class="text-muted mb-0">Vea las mesas disponibles y sus reservas.</p>
+        </div>
+        <div>
+            <a class="btn btn-primary me-2" th:href="@{/reservas/nueva}"><i class="bi bi-plus-lg me-1"></i>Crear Reserva</a>
+            <a class="btn btn-outline-secondary" th:href="@{/mis-reservas}"><i class="bi bi-list-ul me-1"></i>Ver mis reservas</a>
+        </div>
+    </div>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4">
+        <div class="col" th:each="mesa : ${mesas}">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Mesa <span th:text="${mesa.numero}"></span></h5>
+                    <p class="card-text mb-1">Capacidad: <span class="badge bg-primary text-white" th:text="${mesa.capacidad}"></span></p>
+                    <p class="card-text text-muted">Ubicación: <span th:text="${mesa.ubicacion}"></span></p>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+                    <small class="text-muted">&nbsp;</small>
+                    <div>
+                        <a class="btn btn-sm btn-outline-primary me-1" th:href="@{/reservas/nueva(mesaId=${mesa.id})}"><i class="bi bi-calendar-plus me-1"></i>Reservar</a>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{'/mesas/' + ${mesa.id} + '/reservas'}">Ver reservas</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
