@@ -19,6 +19,15 @@ import java.util.stream.Collectors;
 @Order(100)
 public class DataSynchronizer implements ApplicationRunner {
 
+    /**
+     * Clase encargada de sincronizar datos al iniciar la aplicación.
+     *
+     * Realiza acciones de mantenimiento como unir registros de `Cliente`
+     * duplicados por email, enlazar `AppUser` con `Cliente` cuando coincidan
+     * los emails y reasignar reservas si es necesario. Se ejecuta con orden
+     * 100 para que corra después de inicializadores más prioritarios.
+     */
+
     private final ClienteRepository clienteRepository;
     private final AppUserRepository appUserRepository;
     private final ReservaRepository reservaRepository;

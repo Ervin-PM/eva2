@@ -1,4 +1,9 @@
 <!DOCTYPE html>
+<!--
+    Plantilla: Página de inicio de sesión.
+    Presenta el formulario de login; los mensajes de error/success se muestran
+    mediante `flash attributes` que redireccionan a esta vista.
+-->
 <html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::title}, ~{::body})">
 <head>
     <th:block th:fragment="title">

@@ -15,6 +15,15 @@ import java.util.Optional;
 
 @Service
 @Transactional
+/**
+ * Servicio que encapsula la lógica de negocio relacionada con reservas y
+ * mesas. Este servicio ofrece métodos para buscar reservas, comprobar
+ * conflictos de horario, cambiar el estado de reservas y consultar mesas
+ * disponibles según una fecha y número de personas.
+ *
+ * Se anota con `@Transactional` para que las operaciones de lectura/escritura
+ * sobre repositorios se ejecuten dentro de una transacción coherente.
+ */
 public class ReservaService {
 
     private final ReservaRepository reservaRepository;

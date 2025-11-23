@@ -19,6 +19,15 @@ import org.springframework.security.core.userdetails.UserDetails;
 @EnableMethodSecurity
 public class SecurityConfig {
 
+    /**
+     * Configuración de seguridad de la aplicación.
+     *
+     * Define el `PasswordEncoder` (BCrypt), el `UserDetailsService` que
+     * carga usuarios desde la base de datos y la cadena de filtros de seguridad
+     * para proteger rutas y recursos estáticos. Las rutas de administración
+     * se restringen al rol `ADMIN`.
+     */
+
     private final AppUserRepository userRepository;
 
     public SecurityConfig(AppUserRepository userRepository) {

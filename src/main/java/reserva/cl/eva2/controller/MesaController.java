@@ -12,6 +12,12 @@ import reserva.cl.eva2.repository.MesaRepository;
 import reserva.cl.eva2.repository.ReservaRepository;
 
 @Controller
+/**
+ * Controlador para operaciones sobre mesas (creación, listado y eliminación).
+ *
+ * Solo los administradores pueden crear o eliminar mesas; la vista de
+ * administración muestra las mesas disponibles para gestión.
+ */
 public class MesaController {
 
     private final MesaRepository mesaRepository;

@@ -4,6 +4,12 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
+/**
+ * Representa una mesa del restaurante.
+ *
+ * Incluye atributos como número, capacidad y ubicación. Se utiliza para
+ * asignar reservas y comprobar disponibilidad según la capacidad y el horario.
+ */
 public class Mesa {
 
     @Id

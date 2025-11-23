@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!--
+    Plantilla: Lista de reservas.
+    Muestra reservas del usuario actual o todas las reservas si el usuario
+    tiene rol de administrador. Los mensajes se muestran con claridad para
+    facilitar la gestión desde la interfaz.
+-->
 <html xmlns:th="http://www.thymeleaf.org" th:replace="layout :: layout(~{::title}, ~{::body})">
     <head>
         <th:block th:fragment="title">

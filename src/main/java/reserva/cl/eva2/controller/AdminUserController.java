@@ -19,6 +19,14 @@ import java.util.List;
 
 @Controller
 @RequestMapping("/admin/users")
+/**
+ * Controlador para que el administrador gestione usuarios de la aplicación.
+ *
+ * Permite listar, crear, editar y eliminar `AppUser`. También crea/actualiza
+ * la entidad `Cliente` asociada cuando se proporciona información de perfil.
+ * Las validaciones y mensajes están pensados para ser claros para un
+ * administrador que gestiona cuentas desde la UI.
+ */
 public class AdminUserController {
 
     private static final Logger log = LoggerFactory.getLogger(AdminUserController.class);

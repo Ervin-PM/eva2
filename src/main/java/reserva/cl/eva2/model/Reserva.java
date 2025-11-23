@@ -7,8 +7,22 @@ import java.time.LocalDateTime;
 import java.util.Objects;
 
 @Entity
+/**
+ * Representa una reserva de mesa en el restaurante.
+ *
+ * Contiene información sobre el cliente que hizo la reserva, la mesa reservada,
+ * la fecha y hora previstas y el número de personas. También mantiene el
+ * estado actual de la reserva (confirmada, ocupada, finalizada o cancelada).
+ */
 public class Reserva {
 
+    /**
+     * Estados posibles de una reserva:
+     * - CONFIRMADA: reserva válida y pendiente de llegada del cliente.
+     * - OCUPADA: el cliente llegó y la mesa está en uso.
+     * - FINALIZADA: la reserva ya se cumplió y la mesa quedó libre.
+     * - CANCELADA: la reserva fue cancelada y no se debe considerar activa.
+     */
     public enum Estado {CONFIRMADA, OCUPADA, FINALIZADA, CANCELADA}
 
     @Id
@@ -30,6 +44,8 @@ public class Reserva {
 
     @Enumerated(EnumType.STRING)
     private Estado estado = Estado.CONFIRMADA;
+
+    // Constructores, getters y setters: métodos simples para manipular la entidad.
 
     public Reserva() {
     }

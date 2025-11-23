@@ -5,6 +5,15 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 @ControllerAdvice
+/**
+ * Aporta atributos comunes al modelo de todas las vistas.
+ *
+ * - `isAuthenticated`: indica si hay un usuario autenticado.
+ * - `isAdmin`: indica si el usuario tiene rol de administrador.
+ * - `currentUsername`: nombre del usuario actualmente autenticado.
+ *
+ * Esto evita repetir lógica de comprobación de permisos en cada controlador.
+ */
 public class GlobalModelAttributes {
 
     @ModelAttribute("isAuthenticated")

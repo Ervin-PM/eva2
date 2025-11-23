@@ -6,6 +6,21 @@ import jakarta.validation.constraints.Size;
 
 public class ReservaForm {
 
+    /**
+     * DTO usado para el binding del formulario de creación/edición de reservas.
+     *
+     * - `fechaHoraStr` guarda la fecha en formato HTML5 `datetime-local`:
+     *   "yyyy-MM-dd'T'HH:mm". Se validan longitud y no nulidad desde las
+     *   anotaciones de `jakarta.validation`.
+     */
+
+    /**
+     * DTO usado por los formularios de creación/edición de reservas.
+     *
+     * - `fechaHoraStr` utiliza el formato `yyyy-MM-dd'T'HH:mm` para
+     *   enlazar con el input `datetime-local` en las plantillas.
+     */
+
     private Long id;
 
     @NotNull(message = "Seleccione un cliente")

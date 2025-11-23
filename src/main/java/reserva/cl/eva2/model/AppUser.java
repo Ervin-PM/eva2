@@ -8,6 +8,15 @@ import java.util.Objects;
 
 @Entity
 @Table(name = "app_user")
+/**
+ * Modelo que representa las credenciales y el rol de acceso de un usuario
+ * de la aplicación. Está separado de `Cliente` para poder gestionar
+ * autenticación/autorización sin mezclar información de perfil.
+ *
+ * - `username` almacena el email usado para login.
+ * - `password` se guarda cifrada (BCrypt en la configuración estándar).
+ * - `role` define el permiso (por ejemplo: ROLE_USER, ROLE_ADMIN).
+ */
 public class AppUser {
 
     @Id

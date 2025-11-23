@@ -13,6 +13,13 @@ import reserva.cl.eva2.repository.AppUserRepository;
 import reserva.cl.eva2.repository.ClienteRepository;
 
 @Controller
+/**
+ * Controlador responsable del registro y autenticación de usuarios.
+ *
+ * Proporciona un formulario de registro que crea tanto la entidad `Cliente`
+ * (perfil) como el `AppUser` (credenciales). También expone la vista de
+ * login. Los mensajes de éxito/error se envían mediante `RedirectAttributes`.
+ */
 public class AuthController {
 
     private final AppUserRepository userRepository;

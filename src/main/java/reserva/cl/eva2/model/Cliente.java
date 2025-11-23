@@ -4,6 +4,13 @@ import jakarta.persistence.*;
 import java.util.Objects;
 
 @Entity
+/**
+ * Representa un cliente del restaurante.
+ *
+ * Guarda datos básicos como nombre, correo y teléfono. Esta entidad se
+ * asocia a reservas y, opcionalmente, a un usuario de la aplicación
+ * (`AppUser`) cuando existe una relación 1:1.
+ */
 public class Cliente {
 
     @Id

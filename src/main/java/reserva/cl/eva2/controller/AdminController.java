@@ -9,6 +9,13 @@ import reserva.cl.eva2.repository.AppUserRepository;
 
 
 @Controller
+/**
+ * Controlador de nivel administrativo.
+ *
+ * Proporciona la vista principal del panel de administración donde se muestran
+ * las mesas y los usuarios para facilitar la gestión sin necesidad de cargar
+ * datos adicionales en otras rutas.
+ */
 public class AdminController {
 
     private final MesaRepository mesaRepository;

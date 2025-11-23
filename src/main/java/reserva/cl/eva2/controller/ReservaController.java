@@ -25,6 +25,14 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Controller
+/**
+ * Controlador principal para la gestión de reservas desde la UI.
+ *
+ * Maneja listados públicos y privados de reservas, creación y edición de
+ * reservas, cancelaciones y acciones relacionadas con el estado (ocupar,
+ * liberar). Contiene lógica de seguridad mínima para evitar que un
+ * usuario cree reservas a nombre de otro.
+ */
 public class ReservaController {
 
     private static final Logger log = LoggerFactory.getLogger(ReservaController.class);

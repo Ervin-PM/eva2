@@ -31,5 +31,15 @@ public class AdminUserInitializer implements CommandLineRunner {
             userRepository.save(admin);
             log.info("Admin user created: {} (password: admin123)", adminUsername);
         }
+        // Crear un usuario de prueba para uso rápido en revisiones/manual testing
+        String userUsername = "user@demo.local";
+        if (userRepository.findByUsername(userUsername).isEmpty()) {
+            AppUser user = new AppUser();
+            user.setUsername(userUsername);
+            user.setPassword(passwordEncoder.encode("user123"));
+            user.setRole("ROLE_USER");
+            userRepository.save(user);
+            log.info("Test user created: {} (password: user123)", userUsername);
+        }
     }
 }
